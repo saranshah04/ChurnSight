@@ -1,0 +1,41 @@
+
+<header class="site-header">
+    <div class="site-nav-container">
+        <a href="/" class="site-brand">
+            <span class="brand-icon">C</span>
+            <span>ChurnSight</span>
+        </a>
+
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </div>
+
+    <aside class="side-menu" id="sideMenu" aria-hidden="true">
+        <nav class="side-menu-links">
+            <a href="/" class="{% if request.path == '/' %}menu-active{% endif %}">
+                <span class="menu-link-icon">⌂</span>
+                <span>Home</span>
+            </a>
+
+            <a href="/about" class="{% if request.path == '/about' %}menu-active{% endif %}">
+                <span class="menu-link-icon">ⓘ</span>
+                <span>About ChurnSight</span>
+            </a>
+
+            <a href="/#customer-form">
+                <span class="menu-link-icon">⌕</span>
+                <span>Predict Customer</span>
+            </a>
+
+            <a href="/terms" class="{% if request.path == '/terms' %}menu-active{% endif %}">
+                <span class="menu-link-icon">▤</span>
+                <span>Terms of Service</span>
+            </a>
+        </nav>
+    </aside>
+</header>
+
+<script src="{{ url_for('static', filename='js/navigation.js') }}" defer></script>

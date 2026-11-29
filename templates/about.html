@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About | ChurnSight</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    {% include 'navbar.html' %}
+
+    <main>
+        <section class="about-hero">
+            <span class="eyebrow">ABOUT THE PROJECT</span>
+            <h1>Understand Customers.<br><span>Predict Their Next Move.</span></h1>
+            <p>
+                ChurnSight is a machine learning-based customer churn
+                prediction system designed to help telecom businesses
+                understand customer behavior and identify customers
+                who may be at risk of leaving.
+            </p>
+            <a href="/" class="primary-btn">Explore Prediction System</a>
+        </section>
+
+        <section class="about-section">
+            <div class="section-heading">
+                <span class="eyebrow">OUR PURPOSE</span>
+                <h2>Why ChurnSight?</h2>
+                <p>
+                    Losing customers can affect business growth.
+                    Predicting potential churn can help businesses
+                    make better customer retention decisions.
+                </p>
+            </div>
+
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">01</div>
+                    <h3>Customer Analysis</h3>
+                    <p>
+                        Examine customer information, service usage,
+                        contracts and billing details.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">02</div>
+                    <h3>Machine Learning</h3>
+                    <p>
+                        Use a trained Logistic Regression model
+                        to identify potential customer churn.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">03</div>
+                    <h3>Prediction Results</h3>
+                    <p>
+                        Generate a prediction that helps identify
+                        customers who may leave or stay.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="about-section technology-section">
+            <div class="section-heading">
+                <span class="eyebrow">THE TECHNOLOGY</span>
+                <h2>Built With Machine Learning</h2>
+                <p>
+                    The system combines data processing, machine
+                    learning and web development technologies.
+                </p>
+            </div>
+
+            <div class="tech-grid">
+                <div class="tech-card">
+                    <strong>Python</strong>
+                    <span>Core Programming</span>
+                </div>
+
+                <div class="tech-card">
+                    <strong>Pandas</strong>
+                    <span>Data Processing</span>
+                </div>
+
+                <div class="tech-card">
+                    <strong>Scikit-learn</strong>
+                    <span>Machine Learning</span>
+                </div>
+
+                <div class="tech-card">
+                    <strong>Flask</strong>
+                    <span>Web Framework</span>
+                </div>
+
+                <div class="tech-card">
+                    <strong>HTML & CSS</strong>
+                    <span>Web Interface</span>
+                </div>
+
+                <div class="tech-card">
+                    <strong>Joblib</strong>
+                    <span>Model Persistence</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="project-highlight">
+            <span class="eyebrow">PROJECT HIGHLIGHT</span>
+            <h2>From Customer Data to Intelligent Predictions</h2>
+            <p>
+                The project evaluates multiple machine learning
+                algorithms and uses Logistic Regression as its
+                selected prediction model, based on the evaluation
+                results obtained during model comparison.
+            </p>
+            <a href="/" class="secondary-btn">Try the Prediction Tool →</a>
+        </section>
+    </main>
+
+    <footer>
+        <a href="/" class="brand">Churn<span>Sight.</span></a>
+        <p>Customer Intelligence & Churn Prediction</p>
+    </footer>
+
+</body>
+</html>

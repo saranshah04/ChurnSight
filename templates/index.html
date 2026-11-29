@@ -1,0 +1,262 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChurnSight | Customer Intelligence</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    {% include 'navbar.html' %}
+
+    <main class="prediction-page">
+
+        <section class="prediction-hero">
+            <span class="hero-tag">CUSTOMER INTELLIGENCE SYSTEM</span>
+            <h1>Customer Churn Prediction</h1>
+            <p>Manage customer information, understand customer behaviour and identify potential churn risks using machine learning.</p>
+        </section>
+
+        <section class="prediction-card">
+
+            <div class="form-heading">
+                <h2>Customer Registration & Prediction</h2>
+                <p>Enter customer details and service information to generate a machine learning prediction.</p>
+            </div>
+
+            <form id="customer-form" action="{{ url_for('predict') }}" method="POST">
+
+                <div class="form-section">
+                    <h3>01. Customer Identification</h3>
+                    <p class="form-description">Basic information used to identify and manage the customer.</p>
+
+                    <div class="form-grid">
+
+                        <div class="form-field">
+                            <label for="customer_id">Customer ID</label>
+                            <input type="text" id="customer_id" name="customer_id" placeholder="e.g. CS-1001">
+                        </div>
+
+                        <div class="form-field">
+                            <label for="customer_name">Full Name</label>
+                            <input type="text" id="customer_name" name="customer_name" placeholder="Enter customer name" required>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="city">City</label>
+                            <input type="text" id="city" name="city" placeholder="Enter city" required>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" name="email" placeholder="customer@example.com">
+                        </div>
+
+                        <div class="form-field">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" name="phone" placeholder="Enter phone number">
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3>02. Personal Information</h3>
+                    <p class="form-description">Personal and household information relevant to customer analysis.</p>
+
+                    <div class="form-grid">
+
+                        <div class="form-field">
+                            <label for="gender">Gender</label>
+                            <select id="gender" name="gender" required>
+                                <option value="Female">Female</option>
+                                <option value="Male">Male</option>
+                            </select>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="SeniorCitizen">Senior Citizen</label>
+                            <select id="SeniorCitizen" name="SeniorCitizen" required>
+                                <option value="0">No</option>
+                                <option value="1">Yes</option>
+                            </select>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="Partner">Partner</label>
+                            <select id="Partner" name="Partner" required>
+                                <option value="Yes">Yes</option>
+                                <option value="No">No</option>
+                            </select>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="Dependents">Dependents</label>
+                            <select id="Dependents" name="Dependents" required>
+                                <option value="Yes">Yes</option>
+                                <option value="No">No</option>
+                            </select>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3>03. Customer Services</h3>
+                    <p class="form-description">Information about customer subscriptions, internet and additional services.</p>
+
+                    <div class="form-grid">
+
+                        <div class="form-field">
+                            <label for="tenure">Tenure (Months)</label>
+                            <input type="number" id="tenure" name="tenure" min="0" max="72" placeholder="e.g. 24" required>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="PhoneService">Phone Service</label>
+                            <select id="PhoneService" name="PhoneService" required>
+                                <option value="Yes">Yes</option>
+                                <option value="No">No</option>
+                            </select>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="MultipleLines">Multiple Lines</label>
+                            <select id="MultipleLines" name="MultipleLines" required>
+                                <option value="No phone service">No phone service</option>
+                                <option value="No">No</option>
+                                <option value="Yes">Yes</option>
+                            </select>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="InternetService">Internet Service</label>
+                            <select id="InternetService" name="InternetService" required>
+                                <option value="DSL">DSL</option>
+                                <option value="Fiber optic">Fiber optic</option>
+                                <option value="No">No</option>
+                            </select>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="OnlineSecurity">Online Security</label>
+                            <select id="OnlineSecurity" name="OnlineSecurity" required>
+                                <option value="Yes">Yes</option>
+                                <option value="No">No</option>
+                                <option value="No internet service">No internet service</option>
+                            </select>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="OnlineBackup">Online Backup</label>
+                            <select id="OnlineBackup" name="OnlineBackup" required>
+                                <option value="Yes">Yes</option>
+                                <option value="No">No</option>
+                                <option value="No internet service">No internet service</option>
+                            </select>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="DeviceProtection">Device Protection</label>
+                            <select id="DeviceProtection" name="DeviceProtection" required>
+                                <option value="Yes">Yes</option>
+                                <option value="No">No</option>
+                                <option value="No internet service">No internet service</option>
+                            </select>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="TechSupport">Tech Support</label>
+                            <select id="TechSupport" name="TechSupport" required>
+                                <option value="Yes">Yes</option>
+                                <option value="No">No</option>
+                                <option value="No internet service">No internet service</option>
+                            </select>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="StreamingTV">Streaming TV</label>
+                            <select id="StreamingTV" name="StreamingTV" required>
+                                <option value="Yes">Yes</option>
+                                <option value="No">No</option>
+                                <option value="No internet service">No internet service</option>
+                            </select>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="StreamingMovies">Streaming Movies</label>
+                            <select id="StreamingMovies" name="StreamingMovies" required>
+                                <option value="Yes">Yes</option>
+                                <option value="No">No</option>
+                                <option value="No internet service">No internet service</option>
+                            </select>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3>04. Billing Information</h3>
+                    <p class="form-description">Customer contract, payment preferences and financial details.</p>
+
+                    <div class="form-grid">
+
+                        <div class="form-field">
+                            <label for="Contract">Contract Type</label>
+                            <select id="Contract" name="Contract" required>
+                                <option value="Month-to-month">Month-to-month</option>
+                                <option value="One year">One year</option>
+                                <option value="Two year">Two year</option>
+                            </select>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="PaperlessBilling">Paperless Billing</label>
+                            <select id="PaperlessBilling" name="PaperlessBilling" required>
+                                <option value="Yes">Yes</option>
+                                <option value="No">No</option>
+                            </select>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="PaymentMethod">Payment Method</label>
+                            <select id="PaymentMethod" name="PaymentMethod" required>
+                                <option value="Electronic check">Electronic check</option>
+                                <option value="Mailed check">Mailed check</option>
+                                <option value="Bank transfer (automatic)">Bank transfer (automatic)</option>
+                                <option value="Credit card (automatic)">Credit card (automatic)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="MonthlyCharges">Monthly Charges</label>
+                            <input type="number" id="MonthlyCharges" name="MonthlyCharges" min="0" step="0.01" placeholder="e.g. 70.50" required>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="TotalCharges">Total Charges</label>
+                            <input type="number" id="TotalCharges" name="TotalCharges" min="0" step="0.01" placeholder="e.g. 1500.00" required>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="predict-button">Generate Churn Prediction</button>
+                    <p>Your 19 customer service and billing features will be processed by the trained machine learning pipeline.</p>
+                </div>
+
+            </form>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <p>ChurnSight | Customer Intelligence & Churn Prediction</p>
+        <p>Powered by Python, Flask and Machine Learning</p>
+    </footer>
+
+</body>
+</html>
